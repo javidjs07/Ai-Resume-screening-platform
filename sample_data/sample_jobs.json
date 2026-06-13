@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Senior Python Backend Engineer",
+    "company": "Acme Technology",
+    "department": "Platform Engineering",
+    "location": "San Francisco, CA",
+    "job_type": "Full-time",
+    "experience_level": "senior",
+    "salary_min": 150000,
+    "salary_max": 200000,
+    "salary_currency": "USD",
+    "is_remote": true,
+    "description": "We are looking for a Senior Python Backend Engineer to join our Platform Engineering team. You will design and build scalable microservices that power our core platform, serving millions of users worldwide.\n\nYou will work closely with product, data, and infrastructure teams to deliver high-quality software with real business impact.",
+    "requirements": "• 5+ years of Python development experience\n• Strong experience with FastAPI or Django REST Framework\n• PostgreSQL and Redis expertise\n• Experience with Docker and Kubernetes\n• Understanding of distributed systems and microservices architecture\n• AWS or GCP cloud platform experience\n• Strong understanding of REST API design principles\n• Experience with CI/CD pipelines (GitHub Actions, Jenkins)",
+    "benefits": "• Competitive salary + equity\n• 100% remote flexibility\n• Health, dental, vision insurance (100% covered)\n• $5,000 annual learning budget\n• Home office setup stipend\n• Unlimited PTO"
+  },
+  {
+    "title": "Full Stack Engineer (React + Node.js)",
+    "company": "GrowthCo",
+    "department": "Product Engineering",
+    "location": "New York, NY",
+    "job_type": "Full-time",
+    "experience_level": "mid",
+    "salary_min": 110000,
+    "salary_max": 150000,
+    "salary_currency": "USD",
+    "is_remote": false,
+    "description": "Join our product engineering team to build features that delight our 500K+ users. You will own features end-to-end from design through deployment, working across our React frontend and Node.js microservices.",
+    "requirements": "• 3+ years of full-stack development experience\n• Proficiency in React, TypeScript, and modern JavaScript\n• Node.js and Express experience\n• PostgreSQL or MongoDB database experience\n• Understanding of REST APIs and GraphQL\n• Familiarity with AWS services (S3, Lambda, RDS)\n• Git proficiency and experience with pull request workflows",
+    "benefits": "• Competitive salary + equity\n• NYC office with catered meals\n• Health and dental coverage\n• 401(k) with 4% match\n• Flexible working hours"
+  },
+  {
+    "title": "Machine Learning Engineer",
+    "company": "DataDriven AI",
+    "department": "AI Research & Engineering",
+    "location": "Austin, TX",
+    "job_type": "Full-time",
+    "experience_level": "senior",
+    "salary_min": 160000,
+    "salary_max": 220000,
+    "salary_currency": "USD",
+    "is_remote": true,
+    "description": "We are looking for a Machine Learning Engineer to build and productionize ML models that power our intelligent automation products. You will work across the full ML lifecycle from data preparation to model deployment and monitoring.",
+    "requirements": "• 4+ years of machine learning engineering experience\n• Strong Python skills with PyTorch or TensorFlow\n• Experience with NLP and transformer models (BERT, GPT, etc.)\n• MLflow or similar experiment tracking experience\n• Familiarity with model deployment (FastAPI, Triton, TorchServe)\n• Experience with large-scale data processing (Spark, Dask, Ray)\n• AWS SageMaker or equivalent cloud ML platform\n• Master's degree in CS, Statistics, or related field preferred",
+    "benefits": "• Top-of-market compensation\n• Remote-first culture\n• GPU compute budget for experiments\n• Conference attendance support\n• Flexible schedule"
+  }
+]

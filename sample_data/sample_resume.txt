@@ -1,0 +1,58 @@
+JANE DOE
+jane.doe@email.com | (555) 987-6543 | Austin, TX
+linkedin.com/in/janedoe | github.com/janedoe
+
+PROFESSIONAL SUMMARY
+Results-driven Senior Software Engineer with 7+ years of experience building scalable distributed systems using Python, Go, and cloud-native technologies. Proven track record of leading high-impact teams and delivering enterprise solutions at scale.
+
+EXPERIENCE
+
+Senior Software Engineer | TechGiant Inc | March 2021 – Present | Austin, TX
+• Led migration of monolithic architecture to microservices, reducing deployment time by 60%
+• Designed and implemented real-time data pipeline processing 5M+ events/day using Kafka and Apache Spark
+• Mentored 4 junior engineers, conducted code reviews, and established engineering best practices
+• Technologies: Python, Go, FastAPI, PostgreSQL, Redis, Kubernetes, AWS, Kafka, React
+
+Software Engineer II | CloudStartup LLC | August 2018 – February 2021 | San Francisco, CA
+• Built RESTful APIs serving 2M+ monthly active users with 99.99% uptime
+• Implemented ML-based recommendation engine improving user engagement by 35%
+• Contributed to open-source projects with 500+ GitHub stars
+• Technologies: Python, Django, PostgreSQL, Redis, Docker, AWS Lambda, TypeScript, Vue.js
+
+Junior Software Engineer | DevAgency | June 2016 – July 2018 | New York, NY
+• Developed full-stack web applications for 10+ enterprise clients
+• Built CI/CD pipelines reducing deployment errors by 40%
+• Technologies: Python, Flask, MySQL, JavaScript, React, Git
+
+EDUCATION
+
+Master of Science in Computer Science
+Stanford University | 2014 – 2016 | GPA: 3.9/4.0
+
+Bachelor of Science in Computer Science  
+University of Texas at Austin | 2010 – 2014 | GPA: 3.7/4.0
+
+SKILLS
+Programming: Python, Go, TypeScript, JavaScript, SQL, Bash
+Frameworks: FastAPI, Django, Flask, React, Vue.js, Next.js, Node.js
+Databases: PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, DynamoDB
+Cloud & DevOps: AWS, GCP, Kubernetes, Docker, Terraform, Jenkins, GitHub Actions
+AI/ML: PyTorch, TensorFlow, Scikit-learn, Pandas, NumPy, Apache Spark, Kafka
+Tools: Git, JIRA, Confluence, Linux, REST, GraphQL, Microservices, Agile, Scrum
+
+CERTIFICATIONS
+AWS Certified Solutions Architect - Professional | Amazon Web Services | 2022
+Certified Kubernetes Administrator (CKA) | CNCF | 2021
+Google Cloud Professional Data Engineer | Google | 2020
+
+PROJECTS
+ResumeMatch — Open Source Resume Screening Tool
+NLP-powered tool for matching resumes to job descriptions with 90%+ accuracy
+Technologies: Python, SpaCy, FastAPI, PostgreSQL, React
+GitHub: https://github.com/janedoe/resumematch
+
+DistributedCache — High-Performance Caching Library
+Redis-compatible distributed caching library with automatic sharding
+Technologies: Go, Redis, Docker
+GitHub: https://github.com/janedoe/distributedcache
+Stars: 847
