@@ -1,5 +1,10 @@
 # RecruitIQ — AI Resume Screening & ATS Scoring Platform
 
+**Project page:** https://javidjs07.github.io/Ai-Resume-screening-platform/
+
+**Keywords:** resume screening, ats score, candidate ranking, nlp, spacy, sentence transformers, fastapi, tf-idf, recruitment
+
+
 An enterprise-grade AI-powered resume screening and applicant tracking system with automated ATS scoring, candidate ranking, and intelligent feedback generation.
 
 ## 🚀 Quick Start
