@@ -2,12 +2,16 @@ from typing import AsyncGenerator, Optional
 from uuid import UUID
 
 import redis.asyncio as aioredis
-from fastapi import Depends, HTTPException, Query, status
+from fastapi import Depends, Query
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.core.exceptions import ForbiddenException, RateLimitException, UnauthorizedException
+from app.core.exceptions import (
+    ForbiddenException,
+    RateLimitException,
+    UnauthorizedException,
+)
 from app.core.security import verify_token
 from app.db.session import AsyncSessionLocal
 from app.models.user import User, UserRole

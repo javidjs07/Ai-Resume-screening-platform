@@ -1,9 +1,9 @@
+import re
 from datetime import datetime
 from typing import Optional
 from uuid import UUID
 
 from pydantic import BaseModel, EmailStr, field_validator
-import re
 
 from app.models.user import UserRole
 

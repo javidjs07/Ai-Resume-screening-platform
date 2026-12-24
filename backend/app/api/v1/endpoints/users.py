@@ -4,9 +4,19 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.dependencies import Pagination, get_current_admin, get_current_user, get_db
+from app.core.dependencies import (
+    Pagination,
+    get_current_admin,
+    get_current_user,
+    get_db,
+)
 from app.models.user import User, UserRole
-from app.schemas.user import PaginatedResponse, UserAdminUpdate, UserResponse, UserUpdate
+from app.schemas.user import (
+    PaginatedResponse,
+    UserAdminUpdate,
+    UserResponse,
+    UserUpdate,
+)
 from app.services.user_service import UserService
 
 router = APIRouter()

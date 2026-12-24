@@ -1,15 +1,13 @@
 import hashlib
 import io
 import re
-from datetime import date, datetime
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from datetime import date
+from typing import Any, Dict, List, Optional
 
 import pdfplumber
 import spacy
-from docx import Document as DocxDocument
-
 import structlog
+from docx import Document as DocxDocument
 
 logger = structlog.get_logger()
 
@@ -117,7 +115,7 @@ class ResumeParserService:
         return None
 
     def extract_name(self, text: str) -> Optional[str]:
-        lines = [l.strip() for l in text.split('\n') if l.strip()]
+        lines = [line.strip() for line in text.split('\n') if line.strip()]
         if not lines:
             return None
 
@@ -149,7 +147,6 @@ class ResumeParserService:
         return matches[0] if matches else None
 
     def extract_location(self, text: str) -> Optional[str]:
-        us_state_pattern = r'\b(?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b'
         city_state_pattern = r'\b[A-Z][a-z]+(?:\s[A-Z][a-z]+)?,\s*(?:[A-Z]{2}|[A-Za-z\s]+)\b'
 
         doc = self.nlp(text[:1000])
@@ -201,8 +198,12 @@ class ResumeParserService:
             "Data": ["pandas", "numpy", "spark", "hadoop", "kafka", "tableau", "power bi"],
             "DevOps": ["git", "jenkins", "ci/cd", "ansible", "devops", "linux"],
         }
+        # exact names first, then whole words, so "react" is not matched by "r"
         for category, keywords in categories.items():
-            if any(kw in skill_lower for kw in keywords):
+            if skill_lower in keywords:
+                return category
+        for category, keywords in categories.items():
+            if any(re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9+#])", skill_lower) for kw in keywords):
                 return category
         return "Other"
 
@@ -268,7 +269,6 @@ class ResumeParserService:
         if not exp_section:
             return experiences
 
-        date_pattern = r'(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4}|(?:19|20)\d{2}'
         date_range_pattern = r'((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4}|\d{4})\s*(?:–|-|to)\s*((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4}|\d{4}|[Pp]resent|[Cc]urrent|[Nn]ow)'
 
         lines = exp_section.split('\n')
@@ -504,7 +504,7 @@ class ResumeParserService:
     def extract_summary(self, text: str) -> Optional[str]:
         section = self._extract_section(text, ["summary", "professional summary", "objective", "profile", "about", "overview"])
         if section:
-            lines = [l.strip() for l in section.split('\n') if l.strip()]
+            lines = [line.strip() for line in section.split('\n') if line.strip()]
             if lines:
                 return ' '.join(lines[1:4]) if len(lines) > 1 else lines[0]
         return None

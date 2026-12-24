@@ -1,12 +1,10 @@
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-import numpy as np
+import structlog
 from sentence_transformers import SentenceTransformer
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-
-import structlog
 
 logger = structlog.get_logger()
 

@@ -1,7 +1,11 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.dependencies import get_current_recruiter_or_admin, get_current_user, get_db
+from app.core.dependencies import (
+    get_current_recruiter_or_admin,
+    get_current_user,
+    get_db,
+)
 from app.models.user import User
 from app.services.job_service import JobService
 

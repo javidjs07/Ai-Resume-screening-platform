@@ -4,15 +4,28 @@ from pathlib import Path
 from typing import List, Optional, Tuple
 from uuid import UUID
 
-from sqlalchemy import select, func, and_
+import structlog
+from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.config import settings
-from app.core.exceptions import ConflictException, NotFoundException, StorageException, ValidationException
-from app.models.resume import Resume, ResumeSkill, Experience, Education, Certification, Project, ResumeStatus
+from app.core.exceptions import (
+    ConflictException,
+    NotFoundException,
+    StorageException,
+    ValidationException,
+)
+from app.models.resume import (
+    Certification,
+    Education,
+    Experience,
+    Project,
+    Resume,
+    ResumeSkill,
+    ResumeStatus,
+)
 from app.services.parser_service import resume_parser
-import structlog
 
 logger = structlog.get_logger()
 

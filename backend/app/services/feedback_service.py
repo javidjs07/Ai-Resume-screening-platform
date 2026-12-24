@@ -144,12 +144,11 @@ class AIFeedbackService:
             recommendations.append("Add your LinkedIn profile URL to your resume and ensure it's optimized with the same keywords")
 
         if not resume_data.get("github_url") and any(
-            skill.lower() in ["python", "javascript", "java", "react", "node.js"]
+            (skill if isinstance(skill, str) else skill["name"]).lower() in ["python", "javascript", "java", "react", "node.js"]
             for skill in (resume_data.get("skills") or []) if isinstance(skill, str) or (isinstance(skill, dict) and skill.get("name"))
         ):
             recommendations.append("Add a GitHub profile showcasing relevant coding projects and contributions")
 
-        educations = resume_data.get("educations", [])
         edu_score = score_data.get("education_match_score", 0)
         if edu_score < 0.7 and not any(c.get("name") for c in resume_data.get("certifications", [])):
             recommendations.append("Pursue relevant certifications to compensate for education level requirements (AWS, Google Cloud, or industry-specific certs)")

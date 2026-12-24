@@ -4,7 +4,12 @@ from uuid import UUID
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Query, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.dependencies import Pagination, get_current_recruiter_or_admin, get_current_user, get_db
+from app.core.dependencies import (
+    Pagination,
+    get_current_recruiter_or_admin,
+    get_current_user,
+    get_db,
+)
 from app.core.exceptions import ForbiddenException, ValidationException
 from app.models.resume import ResumeStatus
 from app.models.user import User, UserRole
@@ -34,7 +39,6 @@ async def upload_resume(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    allowed_types = {"application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/msword"}
     allowed_extensions = {"pdf", "docx", "doc"}
 
     filename = file.filename or "resume"

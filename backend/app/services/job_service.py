@@ -1,22 +1,32 @@
 from typing import Any, Dict, List, Optional, Tuple
 from uuid import UUID
 
-from sqlalchemy import select, func, and_, desc
+import structlog
+from sqlalchemy import and_, desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.core.exceptions import ConflictException, NotFoundException, ForbiddenException
-from app.models.job import JobDescription, CandidateScore, Application, FeedbackReport, JobStatus, ApplicationStatus
-from app.models.resume import Resume, ResumeSkill, Experience, Education
+from app.core.exceptions import ConflictException, NotFoundException
+from app.models.job import (
+    Application,
+    ApplicationStatus,
+    CandidateScore,
+    FeedbackReport,
+    JobDescription,
+    JobStatus,
+)
+from app.models.resume import Resume, ResumeSkill
 from app.models.user import User
 from app.schemas.job import (
-    JobDescriptionCreate, JobDescriptionUpdate, ApplicationCreate, ApplicationUpdate,
+    ApplicationCreate,
+    ApplicationUpdate,
+    JobDescriptionCreate,
+    JobDescriptionUpdate,
     RankedCandidate,
 )
 from app.services.ats_scoring_service import ats_engine
 from app.services.feedback_service import ai_feedback_service
 from app.services.job_analyzer_service import job_analyzer
-import structlog
 
 logger = structlog.get_logger()
 
@@ -361,7 +371,10 @@ class JobService:
             await self.db.commit()
         except Exception as e:
             logger.warning("Auto-scoring failed on application", error=str(e))
+            await self.db.rollback()
 
+        # reload server-set fields (updated_at) before the response is built
+        await self.db.refresh(application)
         return application
 
     async def update_application(self, application_id: UUID, update_data: ApplicationUpdate, updated_by_id: UUID) -> Application:

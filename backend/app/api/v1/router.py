@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import auth, users, resumes, jobs, scoring, dashboard
+from app.api.v1.endpoints import auth, dashboard, jobs, resumes, scoring, users
 
 api_router = APIRouter()
 

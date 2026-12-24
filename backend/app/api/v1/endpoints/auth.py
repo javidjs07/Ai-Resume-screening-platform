@@ -1,6 +1,5 @@
-from datetime import timedelta
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -9,8 +8,14 @@ from app.core.exceptions import ForbiddenException, UnauthorizedException
 from app.core.security import create_access_token, create_refresh_token, verify_token
 from app.models.user import User
 from app.schemas.user import (
-    LoginRequest, PasswordChangeRequest, PasswordResetConfirm,
-    PasswordResetRequest, Token, TokenRefresh, UserCreate, UserResponse,
+    LoginRequest,
+    PasswordChangeRequest,
+    PasswordResetConfirm,
+    PasswordResetRequest,
+    Token,
+    TokenRefresh,
+    UserCreate,
+    UserResponse,
 )
 from app.services.user_service import UserService
 

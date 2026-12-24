@@ -4,13 +4,22 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.dependencies import Pagination, get_current_recruiter_or_admin, get_current_user, get_db
-from app.core.exceptions import ForbiddenException
+from app.core.dependencies import (
+    Pagination,
+    get_current_recruiter_or_admin,
+    get_current_user,
+    get_db,
+)
 from app.models.job import ApplicationStatus, JobStatus
 from app.models.user import User, UserRole
 from app.schemas.job import (
-    ApplicationCreate, ApplicationResponse, ApplicationUpdate,
-    JobDescriptionCreate, JobDescriptionResponse, JobListResponse, JobDescriptionUpdate,
+    ApplicationCreate,
+    ApplicationResponse,
+    ApplicationUpdate,
+    JobDescriptionCreate,
+    JobDescriptionResponse,
+    JobDescriptionUpdate,
+    JobListResponse,
 )
 from app.schemas.user import PaginatedResponse
 from app.services.job_service import JobService

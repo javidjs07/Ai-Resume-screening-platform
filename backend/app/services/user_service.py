@@ -2,13 +2,17 @@ from datetime import datetime, timezone
 from typing import List, Optional
 from uuid import UUID
 
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.exceptions import ConflictException, NotFoundException
-from app.core.security import get_password_hash, verify_password, create_password_reset_token
+from app.core.security import (
+    create_password_reset_token,
+    get_password_hash,
+    verify_password,
+)
 from app.models.user import User, UserRole
-from app.schemas.user import UserCreate, UserUpdate, UserAdminUpdate
+from app.schemas.user import UserAdminUpdate, UserCreate, UserUpdate
 
 
 class UserService:
@@ -145,7 +149,7 @@ class UserService:
         recruiters = await self.db.execute(select(func.count(User.id)).where(User.role == UserRole.RECRUITER))
         applicants = await self.db.execute(select(func.count(User.id)).where(User.role == UserRole.APPLICANT))
         admins = await self.db.execute(select(func.count(User.id)).where(User.role == UserRole.ADMIN))
-        active = await self.db.execute(select(func.count(User.id)).where(User.is_active == True))
+        active = await self.db.execute(select(func.count(User.id)).where(User.is_active.is_(True)))
         return {
             "total": total.scalar(),
             "recruiters": recruiters.scalar(),

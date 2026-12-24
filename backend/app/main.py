@@ -1,19 +1,19 @@
 import time
 from contextlib import asynccontextmanager
 
+import structlog
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
-from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from starlette.responses import Response
-import structlog
 
 from app.api.v1.router import api_router
 from app.core.config import settings
 from app.core.exceptions import AppException
-from app.db.session import engine
-from app.db.base import Base
+from app.db.base import Base  # noqa: F401
+from app.db.session import engine  # noqa: F401
 
 logger = structlog.get_logger()
 

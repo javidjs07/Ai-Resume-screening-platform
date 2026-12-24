@@ -1,9 +1,10 @@
 import asyncio
+
 import structlog
 
+from app.core.config import settings
 from app.db.base import Base
 from app.db.session import engine
-from app.core.config import settings
 
 logger = structlog.get_logger()
 
